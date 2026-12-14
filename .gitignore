@@ -1,0 +1,25 @@
+# Dependencias y compilación
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.tsbuildinfo
+
+# Variables de entorno y logs
+.env
+.env.*
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editores y herramientas locales de agentes
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.agent/
+.agents/
+.aider-desk/
+.gemini/
+.impeccable/
+skills-lock.json

@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+:root {
+  /* Paleta base: piedra cálida, lino y espresso */
+  --bg-stone: #F5F1EB;
+  --bg-linen: #ECE6DC;
+  --bg-chalk: #FAF7F2;
+  --bg-espresso: #24201C;
+  --bg-espresso-soft: #2E2924;
+
+  --ink-primary: #24201C;
+  --ink-secondary: #5B534B;
+  --ink-muted: #766D63;
+  --ink-on-dark: #F5F1EB;
+  --ink-on-dark-muted: #C8BFB4;
+
+  --line-subtle: rgba(36, 32, 28, 0.11);
+  --line-strong: rgba(36, 32, 28, 0.22);
+  --line-on-dark: rgba(245, 241, 235, 0.16);
+
+  /* Variables dinámicas sobrescritas por src/data/spaConfig.ts */
+  --brand-accent: #5B6B58;
+  --brand-accent-hover: #485645;
+  --brand-accent-soft: rgba(91, 107, 88, 0.11);
+  --brand-bronze: #967658;
+  --font-display: "EB Garamond", Georgia, serif;
+  --font-body: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Curvas personalizadas (Emil Kowalski) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Espaciado estructural */
+  --container-max: 1240px;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-stone);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-stone);
+    color: var(--ink-primary);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--brand-accent);
+    color: var(--bg-chalk);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+    color: inherit;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Controles nativos en móvil: sin delay de 300ms y sin selección accidental */
+  button,
+  a,
+  [role="button"],
+  [role="tab"] {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"],
+  [role="tab"] {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Focus ring visible y coherente con la paleta */
+  :focus-visible {
+    outline: 2px solid var(--brand-accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  /* Scrollbar sobria */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-stone);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(36, 32, 28, 0.22);
+    border: 2px solid var(--bg-stone);
+    border-radius: 999px;
+  }
+}
+
+/* Utilidades editoriales */
+.editorial-wrap {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.25rem);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Botones táctiles (Emil Kowalski: respuesta inmediata al presionar) */
+.btn-press {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+/* Hover solo en punteros precisos (cero sticky hover en teléfonos) */
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary-surface:hover {
+    background-color: var(--brand-accent-hover);
+  }
+
+  .btn-outline-light:hover {
+    background-color: rgba(245, 241, 235, 0.14);
+    border-color: rgba(245, 241, 235, 0.85);
+  }
+
+  .btn-outline-dark:hover {
+    background-color: var(--ink-primary);
+    color: var(--bg-chalk);
+    border-color: var(--ink-primary);
+  }
+
+  .nav-link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 220ms var(--ease-out);
+  }
+
+  .nav-link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  .photo-zoom-frame img {
+    transition: transform 520ms var(--ease-out);
+  }
+
+  .photo-zoom-frame:hover img {
+    transform: scale(1.03);
+  }
+
+  .service-row-hover:hover {
+    background-color: rgba(36, 32, 28, 0.025);
+  }
+
+  .ritual-card-hover {
+    transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
+  }
+
+  .ritual-card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -24px rgba(36, 32, 28, 0.24);
+  }
+}
+
+/* Entrada única del hero (una sola vez al cargar, rápida y precisa) */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter-1 {
+  animation: heroRise 380ms var(--ease-out) 0ms both;
+}
+.hero-enter-2 {
+  animation: heroRise 380ms var(--ease-out) 55ms both;
+}
+.hero-enter-3 {
+  animation: heroRise 380ms var(--ease-out) 110ms both;
+}
+
+/* Pestañas con clip-path (Emil Kowalski: transición impecable de color y fondo) */
+.tabs-clip-overlay {
+  transition: clip-path 260ms var(--ease-out);
+  will-change: clip-path;
+}
+
+/* Cambio sutil de panel de servicios con micro-blur para evitar corte abrupto */
+@keyframes panelReveal {
+  from {
+    opacity: 0.2;
+    filter: blur(2px);
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+.service-panel-enter {
+  animation: panelReveal 220ms var(--ease-out) both;
+}
+
+/* Acordeón fluido sin height hardcoded (CSS grid-template-rows) */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms var(--ease-out), opacity 220ms ease;
+  opacity: 0;
+}
+
+.accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Drawer móvil estilo app nativa */
+.mobile-drawer-backdrop {
+  transition: opacity 260ms var(--ease-out);
+}
+
+.mobile-drawer-panel {
+  transition: transform 340ms var(--ease-drawer), opacity 240ms var(--ease-out);
+}
+
+/* Ocultar barra de scroll horizontal en pestañas móviles manteniendo gesto nativo */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Respeto estricto a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-enter-1,
+  .hero-enter-2,
+  .hero-enter-3,
+  .service-panel-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .tabs-clip-overlay,
+  .accordion-content,
+  .mobile-drawer-panel,
+  .mobile-drawer-backdrop,
+  .btn-press,
+  .photo-zoom-frame img,
+  .ritual-card-hover {
+    transition-duration: 0.01ms !important;
+  }
+}
